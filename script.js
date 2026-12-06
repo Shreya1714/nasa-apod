@@ -1,5 +1,5 @@
-// Replace with your own key from https://api.nasa.gov/ (DEMO_KEY is rate-limited).
-const API_KEY = "DEMO_KEY";
+
+const API_KEY = "R6kcpPgwHzqKNTKc6qNPQfQr6HfQWGnQRKMkMNTj";
 const API_URL = "https://api.nasa.gov/planetary/apod";
 const STORAGE_KEY = "searches";
 
@@ -8,12 +8,11 @@ const input = document.getElementById("search-input");
 const container = document.getElementById("current-image-container");
 const historyList = document.getElementById("search-history");
 
-// APOD starts on 1995-06-16; it can't be in the future.
 const currentDate = new Date().toISOString().split("T")[0];
 input.min = "1995-06-16";
 input.max = currentDate;
 
-// Fetch APOD data for a date (YYYY-MM-DD). Throws on HTTP/API errors.
+
 async function fetchApod(date) {
   const url = date
     ? `${API_URL}?date=${date}&api_key=${API_KEY}`
@@ -26,7 +25,7 @@ async function fetchApod(date) {
   return data;
 }
 
-// Render APOD data into the black container.
+
 function displayImage(data, heading) {
   container.innerHTML = "";
 
@@ -90,7 +89,7 @@ async function getCurrentImageOfTheDay() {
   }
 }
 
-// Fetch a selected date, show it, save it, and refresh the history list.
+
 async function getImageOfTheDay(date, save = true) {
   showStatus(`Loading picture for ${date}...`);
   try {
@@ -113,15 +112,13 @@ function getSearches() {
     return [];
   }
 }
-
-// Save a date to the searches array in localStorage.
 function saveSearch(date) {
   const searches = getSearches();
   searches.push(date);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(searches));
 }
 
-// Rebuild the history list from localStorage.
+
 function addSearchToHistory() {
   const searches = getSearches();
   historyList.innerHTML = "";
@@ -143,7 +140,7 @@ function addSearchToHistory() {
   });
 }
 
-// One delegated listener handles clicks (and Enter) on history items.
+
 function onHistoryActivate(event) {
   const li = event.target.closest("li[data-date]");
   if (!li) return;
