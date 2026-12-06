@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f2f2f2;
+  color: #222;
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Header + form */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.site-header h1 {
+  font-size: 1.5rem;
+}
+
+#search-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#search-input {
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+}
+
+#search-form button {
+  padding: 0.5rem 1.25rem;
+  font-size: 1rem;
+  color: #fff;
+  background: #0b3d91; /* NASA blue */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#search-form button:hover,
+#search-form button:focus-visible {
+  background: #082c69;
+}
+
+/* Layout */
+main {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Image container (the black div) */
+#current-image-container {
+  background: #000;
+  color: #fff;
+  padding: 2rem;
+  border-radius: 10px;
+  min-height: 300px;
+}
+
+#current-image-container h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+#current-image-container img,
+#current-image-container iframe {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  border: 0;
+  border-radius: 6px;
+}
+
+#current-image-container iframe {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+#current-image-container .title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+#current-image-container .explanation {
+  color: #ddd;
+}
+
+#current-image-container .credit {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+#current-image-container .status {
+  color: #ccc;
+}
+
+#current-image-container .error {
+  color: #ff7b7b;
+}
+
+/* History list */
+.history {
+  margin-top: 2rem;
+}
+
+.history h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+#search-history {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#search-history li {
+  padding: 0.4rem 0.9rem;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 999px;
+  color: #0b3d91;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: background 0.2s;
+}
+
+#search-history li:hover,
+#search-history li:focus-visible {
+  background: #e6ecf7;
+}
+
+#search-history .empty {
+  color: #777;
+  text-decoration: none;
+  cursor: default;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 1rem;
+  }
+  #current-image-container {
+    padding: 1rem;
+  }
+}

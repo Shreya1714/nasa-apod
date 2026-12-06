@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASA Picture of the Day</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>NASA Picture of the Day</h1>
+    <form id="search-form">
+      <label for="search-input" class="visually-hidden">Choose a date</label>
+      <input type="date" id="search-input" name="date" required />
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main>
+    <section id="current-image-container" aria-live="polite">
+      <p class="status">Loading the picture of the day...</p>
+    </section>
+
+    <aside class="history">
+      <h2>Search History</h2>
+      <ul id="search-history"></ul>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
